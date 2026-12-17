@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Focus Card 焦点卡片：把待办拆成可以立即开始的小步骤。" />
+    <meta name="theme-color" content="#f5f5ff" />
+    <meta name="color-scheme" content="light" />
+    <meta name="application-name" content="Focus Card" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Focus Card" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Focus Card · 焦点卡片</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/studio.css" />
+    <link rel="stylesheet" href="./styles/themes.css" />
+  </head>
+  <body class="font-size-medium">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <!-- 读屏播报区（aria-live）：内容由 app.js 按状态变化更新，不随页面重绘被销毁 -->
+    <div id="live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-role="live-region"></div>
+
+    <div id="app" class="app-shell">
+      <aside class="sidebar" aria-label="Focus Card 说明">
+        <div class="brand" aria-label="Focus Card">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="7.5" y="3.2" width="12.2" height="14.6" rx="2.8" fill="none" stroke="var(--accent-ink)" stroke-width="1.3" opacity=".3" />
+            <rect x="3.8" y="6" width="12.8" height="14" rx="3" fill="var(--accent)" />
+            <path d="M7 11.5h6M7 14.5h3.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span class="brand-name">Focus Card</span>
+        </div>
+
+        <span class="sidebar__spacer"></span>
+
+        <p class="local-note">
+          <strong>记录只留在这里</strong>
+          <span>AI 拆解前会先展示预览，由你确认后才会发送；任务记录与密钥只保存在本机浏览器。</span>
+        </p>
+      </aside>
+
+      <main id="main" class="main" tabindex="-1"></main>
+    </div>
+
+    <noscript>
+      <p style="padding: 24px; text-align: center;">Focus Card 需要启用 JavaScript 才能运行。</p>
+    </noscript>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
